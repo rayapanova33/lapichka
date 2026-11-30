@@ -31,9 +31,14 @@ namespace LapichkaShop.Areas.Admin.Controllers
             }
             return (IUserEmailStore<ApplicationUser>)_userStore;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(UserTableViewModel model)
         {
-            return View(await _context.Users.ToListAsync());
+            IQueryable<ApplicationUser> query = _context.Set<ApplicationUser>();
+            model.RecordsTotal = query.Count();
+            query = Search(model, query);
+            query = WithPagination(model, query);
+            model.Data = query.ToList();
+            return View(model);
         }
         public async Task<IActionResult> Details(string id)
         {
@@ -232,6 +237,32 @@ namespace LapichkaShop.Areas.Admin.Controllers
         private bool UserExists(string id)
         {
             return _context.Users.Any(e => e.Id == id);
+        }
+
+        private IQueryable<ApplicationUser> WithPagination(UserTableViewModel model, IQueryable<ApplicationUser> query)
+        {
+            int start = (model.PageNumber - 1) * model.RecordsPerPage;
+            model.RowCounter = start + 1;
+            model.TotalPages = (int)Math.Ceiling((double)model.RecordsTotal / model.RecordsPerPage);
+            return query.Skip(start).Take(model.RecordsPerPage);
+        }
+
+        private IQueryable<ApplicationUser> Search(UserTableViewModel searchModel,IQueryable<ApplicationUser> query)
+        {
+            if (!string.IsNullOrEmpty(searchModel.Search))
+            {
+                query = query.Where(s =>
+                                (s.FirstName!.ToUpper().Contains(searchModel.Search.ToUpper()))
+                                ||
+                                (s.LastName!.ToUpper().Contains(searchModel.Search.ToUpper()))
+                                ||
+                                (s.Email!.ToUpper().Contains(searchModel.Search.ToUpper()))
+                            );
+            }
+            
+            
+
+            return query;
         }
     }
 }

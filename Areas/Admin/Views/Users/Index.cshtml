@@ -1,10 +1,30 @@
-﻿@model IEnumerable<LapichkaShop.Data.Entities.ApplicationUser>
+﻿@model LapichkaShop.Areas.Admin.Models.UserTableViewModel
 
 @{
     ViewData["Title"] = "Потребители";
 }
 
 <h1>Потребители</h1>
+
+<div class="d-flex align-items-center text-end flex-wrap justify-content-end">
+    @{
+        int from = Model.PageNumber;
+        int to = Model.TotalPages;
+    }
+    <span class="me-3 mb-2 mb-md-0">
+        Страница @from от @to. Общ брой записи @Model.RecordsTotal.
+    </span>
+
+    <form asp-controller="Users" asp-action="Index" method="get" class="d-flex align-items-center mb-2 mb-md-0">
+        
+        <input asp-for="Search" placeholder="@Html.DisplayNameFor(model => model.Search)" />
+        <select asp-for="RecordsPerPage" asp-items="Model.RecordsPerPageOptions"
+                class="form-select form-select-sm me-2" style="min-width: 200px;">
+            <option value="">-- Брой записи за страница --</option>
+        </select>
+        <button type="submit" class="btn btn-light btn-sm">Приложи</button>
+    </form>
+</div>
 
 <p>
     <a asp-action="Create">Създай нов</a>
@@ -13,13 +33,13 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.UserName)
+                Потребителско име
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
+        @foreach (var item in Model.Data)
         {
             <tr>
                 <td>
@@ -33,3 +53,24 @@
         }
     </tbody>
 </table>
+<div class="card-footer">
+    <!--Utilities Spacing -->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-end m-0">
+            @{
+                var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+                var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+            }
+            <li class="page-item @prevDisabled">
+                <a asp-action="Index" asp-route-PageNumber="@(Model.PageNumber - 1)" asp-route-RecordsPerPage="@Model.RecordsPerPage" class="page-link" tabindex="-1">
+                    <i class="bi bi-chevron-double-left"></i>
+                </a>
+            </li>
+            <li class="page-item @nextDisabled">
+                <a asp-action="Index" asp-route-PageNumber="@(Model.PageNumber + 1)" asp-route-RecordsPerPage="@Model.RecordsPerPage" class="page-link" tabindex="-1">
+                    <i class="bi bi-chevron-double-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
