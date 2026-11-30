@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using LapichkaShop.Common.MetaData;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LapichkaShop.Data.Entities
 {
+    [ModelMetadataType(typeof(ApplicationUserMetadata))]
     public class ApplicationUser: IdentityUser
     {
         public string FirstName { get; set; }
