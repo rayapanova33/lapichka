@@ -4,10 +4,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LapichkaShop.Areas.Admin.Models;
+using LapichkaShop.Data.Constants;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LapichkaShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = UserRoles.Admin)]
     public class UsersController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -259,9 +262,6 @@ namespace LapichkaShop.Areas.Admin.Controllers
                                 (s.Email!.ToUpper().Contains(searchModel.Search.ToUpper()))
                             );
             }
-            
-            
-
             return query;
         }
     }

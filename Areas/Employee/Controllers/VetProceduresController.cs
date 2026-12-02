@@ -7,10 +7,13 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using LapichkaShop.Data;
 using LapichkaShop.Data.Entities;
+using LapichkaShop.Data.Constants;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LapichkaShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [Authorize(Roles = UserRoles.Admin + "," + UserRoles.Employee)]
     public class VetProceduresController : Controller
     {
         private readonly ApplicationDbContext _context;

@@ -7,10 +7,14 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using LapichkaShop.Data;
 using LapichkaShop.Data.Entities;
+using Microsoft.AspNetCore.Authorization;
+using System.Data;
+using LapichkaShop.Data.Constants;
 
 namespace LapichkaShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = UserRoles.Admin)]
     public class AnimalTypesController : Controller
     {
         private readonly ApplicationDbContext _context;
